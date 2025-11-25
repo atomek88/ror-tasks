@@ -1,0 +1,16 @@
+<section class="profile">
+  <h1>Your Profile</h1>
+
+  <p>This profile page is under construction. For now, it shows basic information about your anonymous user.</p>
+
+  <dl>
+    <dt>User ID</dt>
+    <dd><%= @user.id %></dd>
+
+    <dt>Display name</dt>
+    <dd><%= @user.display_name.presence || "(not set)" %></dd>
+
+    <dt>Timezone</dt>
+    <dd><%= @user.timezone.presence || "UTC" %></dd>
+  </dl>
+</section>

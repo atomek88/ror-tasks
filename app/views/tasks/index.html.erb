@@ -1,0 +1,16 @@
+<section class="tasks-index">
+  <h1>Your Tasks</h1>
+
+  <% if @tasks.any? %>
+    <ul class="task-list">
+      <% @tasks.each do |task| %>
+        <li>
+          <strong><%= task.title %></strong>
+          (<%= task.status %>, <%= task.priority %>)
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>This tasks page is under construction. Tasks will appear here as the app evolves.</p>
+  <% end %>
+</section>

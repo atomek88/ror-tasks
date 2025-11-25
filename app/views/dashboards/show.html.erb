@@ -1,0 +1,27 @@
+<section class="dashboard">
+  <h1>Dashboard</h1>
+
+  <% if @tasks.any? %>
+    <div class="task-cards">
+      <% @tasks.each do |task| %>
+        <article class="task-card">
+          <h2><%= task.title %></h2>
+          <p class="task-card__meta">
+            <span class="badge badge-status"><%= task.status %></span>
+            <span class="badge badge-priority"><%= task.priority %></span>
+            <% if task.scheduled_for.present? %>
+              <span class="task-card__schedule">
+                Scheduled for: <%= l(task.scheduled_for, format: :short) %>
+              </span>
+            <% end %>
+          </p>
+          <% if task.description.present? %>
+            <p class="task-card__description"><%= truncate(task.description, length: 120) %></p>
+          <% end %>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p>You don’t have any tasks yet. This dashboard page is under construction, but you can start by creating tasks in future iterations.</p>
+  <% end %>
+</section>

@@ -1,0 +1,14 @@
+{
+  "name": "myapp-rails-dev",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "web",
+  "workspaceFolder": "/rails",
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [3000],
+  "postCreateCommand": "bundle install && bin/rails db:prepare",
+  "customizations": {
+    "vscode": {
+      "extensions": ["rebornix.Ruby", "Shopify.ruby-lsp"]
+    }
+  }
+}
