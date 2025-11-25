@@ -1,0 +1,75 @@
+<section class="dashboard">
+  <h1>Dashboard</h1>
+
+  <section class="dashboard-section">
+    <h2>Today</h2>
+    <% if @today_tasks.any? %>
+      <div class="task-cards">
+        <% @today_tasks.each do |task| %>
+          <article class="task-card">
+            <h3><%= task.title %></h3>
+            <p class="task-card__meta">
+              <span class="badge badge-status"><%= task.status %></span>
+              <span class="badge badge-priority"><%= task.priority %></span>
+              <% if task.scheduled_for.present? %>
+                <span class="task-card__schedule">
+                  <%= l(task.scheduled_for, format: :short) %>
+                </span>
+              <% end %>
+            </p>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No tasks scheduled for today yet.</p>
+    <% end %>
+  </section>
+
+  <section class="dashboard-section">
+    <h2>Upcoming</h2>
+    <% if @upcoming_tasks.any? %>
+      <div class="task-cards">
+        <% @upcoming_tasks.each do |task| %>
+          <article class="task-card">
+            <h3><%= task.title %></h3>
+            <p class="task-card__meta">
+              <span class="badge badge-status"><%= task.status %></span>
+              <span class="badge badge-priority"><%= task.priority %></span>
+              <% if task.scheduled_for.present? %>
+                <span class="task-card__schedule">
+                  <%= l(task.scheduled_for, format: :short) %>
+                </span>
+              <% end %>
+            </p>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No upcoming tasks yet.</p>
+    <% end %>
+  </section>
+
+  <section class="dashboard-section">
+    <h2>Completed</h2>
+    <% if @completed_tasks.any? %>
+      <div class="task-cards">
+        <% @completed_tasks.each do |task| %>
+          <article class="task-card">
+            <h3><%= task.title %></h3>
+            <p class="task-card__meta">
+              <span class="badge badge-status">done</span>
+              <span class="badge badge-priority"><%= task.priority %></span>
+              <% if task.completed_at.present? %>
+                <span class="task-card__schedule">
+                  Completed at: <%= l(task.completed_at, format: :short) %>
+                </span>
+              <% end %>
+            </p>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No completed tasks yet.</p>
+    <% end %>
+  </section>
+</section>

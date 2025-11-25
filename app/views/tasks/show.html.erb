@@ -1,0 +1,33 @@
+<section class="task-show">
+  <h1><%= @task.title %></h1>
+
+  <p>
+    <strong>Status:</strong>
+    <span><%= @task.status %></span>
+  </p>
+
+  <p>
+    <strong>Priority:</strong>
+    <span><%= @task.priority %></span>
+  </p>
+
+  <% if @task.scheduled_for.present? %>
+    <p>
+      <strong>Scheduled for:</strong>
+      <span><%= l(@task.scheduled_for, format: :long) %></span>
+    </p>
+  <% end %>
+
+  <% if @task.description.present? %>
+    <p>
+      <strong>Description:</strong>
+      <br>
+      <%= simple_format(@task.description) %>
+    </p>
+  <% end %>
+
+  <p>
+    <%= link_to "Edit", edit_task_path(@task) %> |
+    <%= link_to "Back to tasks", tasks_path %>
+  </p>
+</section>

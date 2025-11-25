@@ -11,8 +11,8 @@ Rails.application.routes.draw do
 
   # Anonymous task dashboard
   resource :dashboard, only: :show, controller: "dashboards"
-  resources :tasks, only: :index
-  resource :profile, only: :show, controller: "profiles"
+  resources :tasks
+  resource :profile, only: %i[show update], controller: "profiles"
   resource :session, only: :destroy, controller: "sessions"
 
   # Defines the root path route ("/")

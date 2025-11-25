@@ -242,18 +242,18 @@ This plan is structured as **epics** and **main tasks** to guide implementation.
 
    - [DONE] Configure PostgreSQL (development/test use PostgreSQL; Docker Compose provides a Postgres service).
    - [DONE] Create `User` and `Task` models + migrations.
-   - [IN PROGRESS] Implement anonymous login & `current_user`.
+   - [DONE] Implement anonymous login & `current_user` (including reset flow and request specs).
 
 2. **Milestone 2 – Core UI**
 
-   - Application layout + navbar.
-   - Dashboard page with task cards.
-   - Basic task CRUD.
+   - [DONE] Application layout + navbar.
+   - [DONE] Dashboard page with task cards and basic Today / Upcoming / Completed grouping.
+   - [DONE] Basic task CRUD (TasksController, forms, and views).
 
 3. **Milestone 3 – Profile & Settings**
 
-   - Profile page for current user.
-   - Edit basic settings (display name, timezone).
+   - [IN PROGRESS] Profile page for current user.
+   - [IN PROGRESS] Edit basic settings (display name, timezone).
 
 4. **Milestone 4 – Dev Experience**
 
@@ -261,7 +261,7 @@ This plan is structured as **epics** and **main tasks** to guide implementation.
    - [DONE] Docker Compose (`web`, `db`, `redis`) for local runs.
 
 5. **Milestone 5 – Hardening**
-   - [IN PROGRESS] Add tests for models and main flows (initial model specs for `User` and `Task` are in place).
+   - [IN PROGRESS] Add tests for models and main flows (model specs for `User` and `Task`, plus request specs for anonymous sessions, tasks, and dashboard access are in place).
    - [DONE] Refine documentation in `README.md`.
 
 This plan should be refined as the prototype evolves, but it provides a solid, Rails-idiomatic structure to build a maintainable task dashboard application with containerized infrastructure.
