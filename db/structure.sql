@@ -50,7 +50,8 @@ CREATE TABLE public.tasks (
     completed_at timestamp(6) without time zone,
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
-    reminder_delivered_at timestamp(6) without time zone
+    reminder_delivered_at timestamp(6) without time zone,
+    reminder_job_id character varying
 );
 
 
@@ -292,6 +293,7 @@ ALTER TABLE ONLY public.user_reminder_notifications
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20251126075057'),
 ('20251126000000'),
 ('20251125050000'),
 ('20251125000400'),

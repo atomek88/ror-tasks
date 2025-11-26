@@ -1,0 +1,23 @@
+# Sidekiq configuration
+# Queue priorities: higher number = higher priority
+:concurrency: 20
+
+:queues:
+  - [reminders, 6] # High priority for time-sensitive reminders
+  - [default, 4] # Normal background jobs
+  - [mailers, 2] # Email delivery
+  - [maintenance, 1] # Cleanup jobs
+
+# Retry configuration
+:max_retries: 5
+
+# Timeout for jobs (25 seconds)
+:timeout: 25
+
+# Production-specific settings
+:production:
+  :concurrency: 15
+
+# Development-specific settings
+:development:
+  :concurrency: 5

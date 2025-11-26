@@ -1,0 +1,9 @@
+# Sidekiq Cron - Scheduled recurring jobs
+# Format: https://github.com/sidekiq-cron/sidekiq-cron
+
+scan_due_reminders:
+  cron: "*/5 * * * *" # Every 5 minutes
+  class: "ScanDueRemindersJob"
+  queue: reminders
+  description: "Safety net to catch any missed reminder jobs"
+  enabled: true
