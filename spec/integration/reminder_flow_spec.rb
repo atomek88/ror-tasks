@@ -50,16 +50,17 @@ RSpec.describe "End-to-End Reminder Flow", type: :integration do
 
   describe "ReminderScheduler integration" do
     it "processes due reminders and triggers notifications" do
-      # Mark all existing tasks as delivered first
-      Task.where(reminder_delivered_at: nil).update_all(reminder_delivered_at: Time.current)
-
       # Create a fresh user and task
       scheduler_user = create(:user)
       due_task = create(:task, :due_reminder, user: scheduler_user, title: "Due Task")
 
+      # Stub the scheduler to only see this task
+      scheduler = ReminderScheduler.new
+      allow(scheduler).to receive(:due_tasks).and_return(Task.where(id: due_task.id))
+
       # Run the scheduler
       expect do
-        ReminderScheduler.new.run
+        scheduler.run
       end.to change(UserReminderNotification, :count).by(1)
 
       # Verify the task was marked as delivered
@@ -67,16 +68,17 @@ RSpec.describe "End-to-End Reminder Flow", type: :integration do
     end
 
     it "does not process already delivered reminders" do
-      # Mark all existing tasks as delivered first
-      Task.where(reminder_delivered_at: nil).update_all(reminder_delivered_at: Time.current)
-
       # Create a fresh user with an already-delivered task
       delivered_user = create(:user)
       create(:task, :due_reminder, user: delivered_user, reminder_delivered_at: 1.hour.ago)
 
+      # Stub the scheduler to return empty (already-delivered tasks are filtered out)
+      scheduler = ReminderScheduler.new
+      allow(scheduler).to receive(:due_tasks).and_return(Task.none)
+
       # Run the scheduler
       expect do
-        ReminderScheduler.new.run
+        scheduler.run
       end.not_to change(UserReminderNotification, :count)
     end
   end

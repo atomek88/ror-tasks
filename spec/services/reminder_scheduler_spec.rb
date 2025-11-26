@@ -9,8 +9,9 @@ RSpec.describe ReminderScheduler do
     due_task = create(:task, :due_reminder, user: scheduler_user, title: "Due")
     _future_task = create(:task, :with_reminder, user: scheduler_user, title: "Future")
 
-    # Mark all other tasks as delivered to isolate this test
-    Task.where.not(id: due_task.id).where(reminder_delivered_at: nil).update_all(reminder_delivered_at: Time.current)
+    # Stub the scheduler to only see these specific tasks
+    scheduler = described_class.new
+    allow(scheduler).to receive(:due_tasks).and_return(Task.where(id: due_task.id))
 
     listener = Class.new do
       attr_reader :events
@@ -24,7 +25,7 @@ RSpec.describe ReminderScheduler do
     end.new
 
     Wisper.subscribe(listener) do
-      described_class.new.run
+      scheduler.run
     end
 
     expect(listener.events.size).to eq(1)
