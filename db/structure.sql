@@ -49,7 +49,8 @@ CREATE TABLE public.tasks (
     scheduled_for timestamp(6) without time zone,
     completed_at timestamp(6) without time zone,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    reminder_delivered_at timestamp(6) without time zone
 );
 
 
@@ -73,6 +74,40 @@ ALTER SEQUENCE public.tasks_id_seq OWNED BY public.tasks.id;
 
 
 --
+-- Name: user_reminder_notifications; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.user_reminder_notifications (
+    id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    task_id bigint NOT NULL,
+    triggered_at timestamp(6) without time zone NOT NULL,
+    dismissed_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: user_reminder_notifications_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.user_reminder_notifications_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: user_reminder_notifications_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.user_reminder_notifications_id_seq OWNED BY public.user_reminder_notifications.id;
+
+
+--
 -- Name: users; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -82,7 +117,11 @@ CREATE TABLE public.users (
     timezone character varying,
     settings jsonb DEFAULT '{}'::jsonb NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    email character varying,
+    password_digest character varying,
+    first_name character varying,
+    last_name character varying
 );
 
 
@@ -110,6 +149,13 @@ ALTER SEQUENCE public.users_id_seq OWNED BY public.users.id;
 --
 
 ALTER TABLE ONLY public.tasks ALTER COLUMN id SET DEFAULT nextval('public.tasks_id_seq'::regclass);
+
+
+--
+-- Name: user_reminder_notifications id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.user_reminder_notifications ALTER COLUMN id SET DEFAULT nextval('public.user_reminder_notifications_id_seq'::regclass);
 
 
 --
@@ -144,11 +190,26 @@ ALTER TABLE ONLY public.tasks
 
 
 --
+-- Name: user_reminder_notifications user_reminder_notifications_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.user_reminder_notifications
+    ADD CONSTRAINT user_reminder_notifications_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.users
     ADD CONSTRAINT users_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: index_tasks_on_reminder_delivered_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_tasks_on_reminder_delivered_at ON public.tasks USING btree (reminder_delivered_at);
 
 
 --
@@ -173,11 +234,55 @@ CREATE INDEX index_tasks_on_user_id ON public.tasks USING btree (user_id);
 
 
 --
+-- Name: index_user_reminder_notifications_on_task_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_user_reminder_notifications_on_task_id ON public.user_reminder_notifications USING btree (task_id);
+
+
+--
+-- Name: index_user_reminder_notifications_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_user_reminder_notifications_on_user_id ON public.user_reminder_notifications USING btree (user_id);
+
+
+--
+-- Name: index_user_reminders_on_user_task_triggered; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_user_reminders_on_user_task_triggered ON public.user_reminder_notifications USING btree (user_id, task_id, triggered_at);
+
+
+--
+-- Name: index_users_on_email; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_users_on_email ON public.users USING btree (email);
+
+
+--
 -- Name: tasks fk_rails_4d2a9e4d7e; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.tasks
     ADD CONSTRAINT fk_rails_4d2a9e4d7e FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
+-- Name: user_reminder_notifications fk_rails_92230c7451; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.user_reminder_notifications
+    ADD CONSTRAINT fk_rails_92230c7451 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
+-- Name: user_reminder_notifications fk_rails_dfaf7a6643; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.user_reminder_notifications
+    ADD CONSTRAINT fk_rails_dfaf7a6643 FOREIGN KEY (task_id) REFERENCES public.tasks(id);
 
 
 --
@@ -187,6 +292,10 @@ ALTER TABLE ONLY public.tasks
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20251126000000'),
+('20251125050000'),
+('20251125000400'),
+('20251125000300'),
 ('20251125000200'),
 ('20251125000100');
 

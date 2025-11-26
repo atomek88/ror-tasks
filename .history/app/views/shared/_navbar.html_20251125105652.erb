@@ -1,0 +1,16 @@
+<header class="navbar">
+  <div class="navbar__brand">
+    <%= link_to "Task Dashboard", root_path, class: "navbar__title" %>
+  </div>
+  <nav class="navbar__nav">
+    <%= link_to "Dashboard", dashboard_path, class: "navbar__link" %>
+    <%= link_to "Tasks", tasks_path, class: "navbar__link" %>
+    <%= link_to "Profile", profile_path, class: "navbar__link" %>
+  </nav>
+  <% if current_user %>
+    <div class="navbar__user">
+      <span class="navbar__user-name"><%= current_user.display_name.presence || "User ##{current_user.id}" %></span>
+      <%= button_to "Sign out", session_path, method: :delete, class: "navbar__reset" %>
+    </div>
+  <% end %>
+</header>

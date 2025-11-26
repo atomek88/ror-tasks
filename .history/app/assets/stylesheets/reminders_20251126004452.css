@@ -1,0 +1,99 @@
+/* Reminder notification banners */
+.reminder-banners {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  max-width: 400px;
+}
+
+.reminder-banner {
+  background: #4CAF50;
+  color: white;
+  padding: 16px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.reminder-content {
+  flex: 1;
+}
+
+.reminder-content strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.reminder-content p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.reminder-content small {
+  display: block;
+  margin-top: 4px;
+  opacity: 0.9;
+  font-size: 12px;
+}
+
+.dismiss-btn {
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  margin-left: 12px;
+  transition: background 0.2s;
+}
+
+.dismiss-btn:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Request notification permission banner */
+.notification-permission-banner {
+  background: #2196F3;
+  color: white;
+  padding: 12px 20px;
+  text-align: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.notification-permission-banner button {
+  background: white;
+  color: #2196F3;
+  border: none;
+  padding: 8px 16px;
+  margin-left: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.notification-permission-banner button:hover {
+  background: #f0f0f0;
+}

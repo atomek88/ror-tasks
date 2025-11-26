@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Dashboard", type: :request do
-  let(:user) { User.create! }
+  let(:user) { create(:user) }
 
   before do
     allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(user)
@@ -19,9 +19,9 @@ RSpec.describe "Dashboard", type: :request do
     today_time = Time.zone.now.change(hour: 10)
     future_time = 2.days.from_now.change(hour: 10)
 
-    user.tasks.create!(title: "Today task", scheduled_for: today_time)
-    user.tasks.create!(title: "Upcoming task", scheduled_for: future_time)
-    user.tasks.create!(title: "Completed task", status: "done", completed_at: Time.zone.now)
+    create(:task, user:, title: "Today task", scheduled_for: today_time)
+    create(:task, user:, title: "Upcoming task", scheduled_for: future_time)
+    create(:task, :completed_today, user:, title: "Completed task")
 
     get root_path
 

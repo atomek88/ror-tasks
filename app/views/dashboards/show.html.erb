@@ -1,12 +1,35 @@
 <section class="dashboard">
   <h1>Dashboard</h1>
 
+  <%= turbo_stream_from "reminders_#{current_user.id}" %>
+  
+  <div id="reminder-notifications">
+    <% if @reminder_notifications&.any? %>
+      <div class="flash flash-notice reminder-alerts">
+        <h2>Reminders</h2>
+        <ul>
+          <% @reminder_notifications.each do |notification| %>
+            <li id="notification-<%= notification.id %>">
+              <% task = notification.task %>
+              Reminder due:
+              <%= link_to task.title, task_path(task) %>
+              <% if task.scheduled_for.present? %>
+                (<%= l(task.scheduled_for, format: :short) %>)
+              <% end %>
+              <%= button_to "Dismiss", user_reminder_notification_path(notification), method: :patch, class: "navbar__reset" %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+  </div>
+
   <section class="dashboard-section">
     <h2>Today</h2>
     <% if @today_tasks.any? %>
       <div class="task-cards">
         <% @today_tasks.each do |task| %>
-          <article class="task-card">
+          <%= link_to task_path(task), class: "task-card" do %>
             <h3><%= task.title %></h3>
             <p class="task-card__meta">
               <span class="badge badge-status"><%= task.status %></span>
@@ -17,7 +40,7 @@
                 </span>
               <% end %>
             </p>
-          </article>
+          <% end %>
         <% end %>
       </div>
     <% else %>
@@ -30,7 +53,7 @@
     <% if @upcoming_tasks.any? %>
       <div class="task-cards">
         <% @upcoming_tasks.each do |task| %>
-          <article class="task-card">
+          <%= link_to task_path(task), class: "task-card" do %>
             <h3><%= task.title %></h3>
             <p class="task-card__meta">
               <span class="badge badge-status"><%= task.status %></span>
@@ -41,7 +64,7 @@
                 </span>
               <% end %>
             </p>
-          </article>
+          <% end %>
         <% end %>
       </div>
     <% else %>
@@ -54,7 +77,7 @@
     <% if @completed_tasks.any? %>
       <div class="task-cards">
         <% @completed_tasks.each do |task| %>
-          <article class="task-card">
+          <%= link_to task_path(task), class: "task-card" do %>
             <h3><%= task.title %></h3>
             <p class="task-card__meta">
               <span class="badge badge-status">done</span>
@@ -65,7 +88,7 @@
                 </span>
               <% end %>
             </p>
-          </article>
+          <% end %>
         <% end %>
       </div>
     <% else %>

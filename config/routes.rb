@@ -13,7 +13,17 @@ Rails.application.routes.draw do
   resource :dashboard, only: :show, controller: "dashboards"
   resources :tasks
   resource :profile, only: %i[show update], controller: "profiles"
-  resource :session, only: :destroy, controller: "sessions"
+
+  # Authentication
+  get "login", to: "sessions#new", as: :login
+  get "register", to: "registrations#new", as: :register
+  post "register", to: "registrations#create"
+  resource :session, only: %i[create destroy], controller: "sessions"
+
+  resources :user_reminder_notifications, only: :update
+
+  # ActionCable endpoint for WebSocket connections
+  mount ActionCable.server => "/cable"
 
   # Defines the root path route ("/")
   root "dashboards#show"

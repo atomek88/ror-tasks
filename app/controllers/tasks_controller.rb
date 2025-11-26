@@ -14,20 +14,18 @@ class TasksController < ApplicationController
   def edit; end
 
   def create
-    @task = current_user.tasks.build(task_params)
-
-    if @task.save
-      redirect_to @task, notice: "Task was successfully created."
-    else
-      render :new, status: :unprocessable_entity
-    end
+    service = CreateTaskService.new(user: current_user, params: task_params)
+    @task = service.call
+    redirect_to @task, notice: "Task was successfully created."
   end
 
   def update
-    if @task.update(task_params)
+    service = UpdateTaskService.new(task: @task, params: task_params)
+
+    if service.call
       redirect_to @task, notice: "Task was successfully updated."
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 

@@ -15,7 +15,8 @@
 /tmp/*
 !/log/.keep
 !/tmp/.keep
-
+/z-docs/*
+/.history/z-docs/*
 # Ignore pidfiles, but keep the directory.
 /tmp/pids/*
 !/tmp/pids/
@@ -30,5 +31,5 @@
 
 /public/assets
 
-PROJECT_PLAN.md
+
 

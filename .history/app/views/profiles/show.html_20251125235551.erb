@@ -1,0 +1,121 @@
+<section class="profile">
+  <h1>Your Profile</h1>
+
+  <p>You are browsing as an anonymous user. You can optionally personalize your display name and timezone.</p>
+
+  <dl>
+    <dt>User ID</dt>
+    <dd><%= @user.id %></dd>
+  </dl>
+
+  <%= form_with model: @user, url: profile_path, method: :patch, local: true do |form| %>
+    <% if @user.errors.any? %>
+      <div class="errors">
+        <h2><%= pluralize(@user.errors.count, "error") %> prevented your profile from being saved:</h2>
+        <ul>
+          <% @user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :display_name %>
+      <%= form.text_field :display_name %>
+    </div>
+
+    <div class="field">
+      <%= form.label :timezone %>
+      <%= form.text_field :timezone, placeholder: "e.g. America/Chicago" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :first_name, "First Name" %>
+      <%= form.text_field :first_name %>
+    </div>
+
+    <div class="field">
+      <%= form.label :last_name, "Last Name" %>
+      <%= form.text_field :last_name %>
+    </div>
+
+    <div class="field">
+      <%= form.label :email %>
+      <%= form.email_field :email, placeholder: "your@email.com" %>
+    </div>
+
+    <hr>
+    <h2>Change Password</h2>
+    
+    <div class="field password-field">
+      <%= form.label :password, "New Password (optional)" %>
+      <div class="password-input-wrapper">
+        <%= form.password_field :password, id: "user_password", placeholder: "Min 6 characters", autocomplete: "new-password" %>
+        <button type="button" class="toggle-password" data-target="user_password">
+          <span class="show-password">👁️ Show</span>
+          <span class="hide-password" style="display:none;">👁️ Hide</span>
+        </button>
+      </div>
+      <small>Leave blank to keep current password unchanged</small>
+    </div>
+
+    <div class="field">
+      <%= form.label :password_confirmation, "Confirm New Password" %>
+      <%= form.password_field :password_confirmation, autocomplete: "new-password" %>
+    </div>
+
+    <div class="actions">
+      <%= form.submit "Save profile" %>
+    </div>
+  <% end %>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.toggle-password').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = button.dataset.target;
+        const input = document.getElementById(targetId);
+        const showSpan = button.querySelector('.show-password');
+        const hideSpan = button.querySelector('.hide-password');
+        
+        if (input.type === 'password') {
+          input.type = 'text';
+          showSpan.style.display = 'none';
+          hideSpan.style.display = 'inline';
+        } else {
+          input.type = 'password';
+          showSpan.style.display = 'inline';
+          hideSpan.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .password-input-wrapper {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  
+  .password-input-wrapper input {
+    flex: 1;
+  }
+  
+  .toggle-password {
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  
+  .toggle-password:hover {
+    background: #e0e0e0;
+  }
+  <% end %>
+</section>

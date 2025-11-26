@@ -1,0 +1,57 @@
+<section class="registration">
+  <h1>Sign up</h1>
+
+  <p>Create a new account to start managing your tasks.</p>
+
+  <%= form_with model: @user, url: register_path, method: :post, local: true do |form| %>
+    <% if @user.errors.any? %>
+      <div class="errors">
+        <h2><%= pluralize(@user.errors.count, "error") %> prohibited this account from being created:</h2>
+        <ul>
+          <% @user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :display_name, "Username" %>
+      <%= form.text_field :display_name, autofocus: true, autocomplete: "username", required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :password, "Password" %>
+      <%= form.password_field :password, autocomplete: "new-password", required: true %>
+      <small>Minimum 6 characters</small>
+    </div>
+
+    <div class="field">
+      <%= form.label :password_confirmation, "Confirm Password" %>
+      <%= form.password_field :password_confirmation, autocomplete: "new-password", required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :email, "Email (optional)" %>
+      <%= form.email_field :email, autocomplete: "email" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :first_name, "First Name (optional)" %>
+      <%= form.text_field :first_name, autocomplete: "given-name" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :last_name, "Last Name (optional)" %>
+      <%= form.text_field :last_name, autocomplete: "family-name" %>
+    </div>
+
+    <div class="actions">
+      <%= form.submit "Create Account" %>
+    </div>
+  <% end %>
+
+  <p class="login-link">
+    Already have an account? <%= link_to "Sign in", login_path %>
+  </p>
+</section>

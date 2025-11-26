@@ -1,0 +1,58 @@
+<section class="profile">
+  <h1>Your Profile</h1>
+
+  <p>You are browsing as an anonymous user. You can optionally personalize your display name and timezone.</p>
+
+  <dl>
+    <dt>User ID</dt>
+    <dd><%= @user.id %></dd>
+  </dl>
+
+  <%= form_with model: @user, url: profile_path, method: :patch, local: true do |form| %>
+    <% if @user.errors.any? %>
+      <div class="errors">
+        <h2><%= pluralize(@user.errors.count, "error") %> prevented your profile from being saved:</h2>
+        <ul>
+          <% @user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :display_name %>
+      <%= form.text_field :display_name %>
+    </div>
+
+    <div class="field">
+      <%= form.label :timezone %>
+      <%= form.text_field :timezone, placeholder: "e.g. America/Chicago" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :first_name, "First Name" %>
+      <%= form.text_field :first_name %>
+    </div>
+
+    <div class="field">
+      <%= form.label :last_name, "Last Name" %>
+      <%= form.text_field :last_name %>
+    </div>
+
+    <div class="field">
+      <%= form.label :email %>
+      <%= form.email_field :email, placeholder: "your@email.com" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :password, "Password (optional)" %>
+      <%= form.password_field :password, placeholder: "Min 6 characters" %>
+      <small>Leave blank to keep unchanged</small>
+    </div>
+
+    <div class="actions">
+      <%= form.submit "Save profile" %>
+    </div>
+  <% end %>
+</section>

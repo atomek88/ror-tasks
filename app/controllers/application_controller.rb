@@ -18,9 +18,7 @@ class ApplicationController < ActionController::Base
   def ensure_current_user
     return if current_user
 
-    user = User.create!
-    session[:user_id] = user.id
-    @current_user = user
+    redirect_to login_path
   end
 
   def reset_current_user

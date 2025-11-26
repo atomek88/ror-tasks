@@ -7,12 +7,10 @@
     <%= link_to "Tasks", tasks_path, class: "navbar__link" %>
     <%= link_to "Profile", profile_path, class: "navbar__link" %>
   </nav>
-  <div class="navbar__user">
-    <% if current_user&.display_name.present? %>
-      <span class="navbar__user-name"><%= current_user.display_name %></span>
-    <% else %>
-      <span class="navbar__user-name">Anonymous user #<%= current_user&.id %></span>
-    <% end %>
-    <%= button_to "Reset", session_path, method: :delete, class: "navbar__reset" %>
-  </div>
+  <% if current_user %>
+    <div class="navbar__user">
+      <span class="navbar__user-name"><%= current_user.display_name.presence || "User ##{current_user.id}" %></span>
+      <%= button_to "Sign out", session_path, method: :delete, class: "navbar__reset" %>
+    </div>
+  <% end %>
 </header>
