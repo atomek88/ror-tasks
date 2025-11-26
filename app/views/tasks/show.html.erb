@@ -26,8 +26,31 @@
     </p>
   <% end %>
 
-  <p>
-    <%= link_to "Edit", edit_task_path(@task) %> |
-    <%= link_to "Back to tasks", tasks_path %>
-  </p>
+  <% if @task.completed_at.present? %>
+    <p>
+      <strong>Completed at:</strong>
+      <span><%= l(@task.completed_at, format: :long) %></span>
+    </p>
+  <% end %>
+
+  <div class="task-actions">
+    <% if @task.status != "done" %>
+      <%= button_to "✓ Mark as Done", complete_task_path(@task), method: :patch, class: "btn btn-success" %>
+    <% else %>
+      <%= button_to "↺ Undo Complete", undo_complete_task_path(@task), method: :patch, class: "btn btn-secondary" %>
+    <% end %>
+    <%= link_to "Edit", edit_task_path(@task), class: "btn" %> |
+    <%= link_to "Back to tasks", tasks_path, class: "btn" %>
+  </div>
 </section>
+
+<% if flash[:celebration] %>
+  <div id="celebration-animation" class="celebration">
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="success-message">🎉 Great job! 🎉</div>
+  </div>
+<% end %>

@@ -3,11 +3,14 @@
 require "rails_helper"
 
 RSpec.describe ReminderScheduler do
-  let(:user) { create(:user, display_name: "Tester") }
-
   it "broadcasts reminder_due for tasks that are due" do
-    due_task = create(:task, :due_reminder, user:, title: "Due")
-    _future_task = create(:task, :with_reminder, user:, title: "Future")
+    # Use a fresh user to avoid interference from other tests
+    scheduler_user = create(:user, display_name: "Tester")
+    due_task = create(:task, :due_reminder, user: scheduler_user, title: "Due")
+    _future_task = create(:task, :with_reminder, user: scheduler_user, title: "Future")
+
+    # Mark all other tasks as delivered to isolate this test
+    Task.where.not(id: due_task.id).where(reminder_delivered_at: nil).update_all(reminder_delivered_at: Time.current)
 
     listener = Class.new do
       attr_reader :events
@@ -25,6 +28,6 @@ RSpec.describe ReminderScheduler do
     end
 
     expect(listener.events.size).to eq(1)
-    expect(listener.events.first).to include(task_id: due_task.id, user_id: user.id)
+    expect(listener.events.first).to include(task_id: due_task.id, user_id: scheduler_user.id)
   end
 end

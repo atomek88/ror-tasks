@@ -1,0 +1,9 @@
+<script>
+  // Trigger dashboard refresh via custom event
+  window.dispatchEvent(new CustomEvent('reminder:dismissed'))
+  
+  // Optionally reload task sections
+  if (typeof Turbo !== 'undefined') {
+    Turbo.visit(window.location.href, { action: 'replace' })
+  }
+</script>

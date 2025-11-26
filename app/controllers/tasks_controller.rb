@@ -1,5 +1,5 @@
 class TasksController < ApplicationController
-  before_action :set_task, only: %i[show edit update destroy]
+  before_action :set_task, only: %i[show edit update destroy complete undo_complete]
 
   def index
     @tasks = current_user.tasks.order(created_at: :desc)
@@ -32,6 +32,24 @@ class TasksController < ApplicationController
   def destroy
     @task.destroy
     redirect_to tasks_path, notice: "Task was successfully deleted."
+  end
+
+  def complete
+    if @task.status == "done"
+      redirect_to @task, notice: "Task is already completed."
+    else
+      @task.update!(status: "done", completed_at: Time.current)
+      redirect_to @task, notice: "Task marked as done! 🎉", flash: { celebration: true }
+    end
+  end
+
+  def undo_complete
+    if @task.status != "done"
+      redirect_to @task, alert: "Task is not completed."
+    else
+      @task.update!(status: "pending", completed_at: nil)
+      redirect_to @task, notice: "Task marked as incomplete."
+    end
   end
 
   private

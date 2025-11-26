@@ -1,0 +1,103 @@
+<section class="dashboard">
+  <h1>Dashboard</h1>
+
+  <%= turbo_stream_from "reminders_#{current_user.id}" %>
+  
+  <div id="reminder-notifications">
+    <% if @reminder_notifications&.any? %>
+      <div class="flash flash-notice reminder-alerts">
+        <h2>Reminders</h2>
+        <ul>
+          <% @reminder_notifications.each do |notification| %>
+            <li id="notification-<%= notification.id %>">
+              <% task = notification.task %>
+              Reminder due:
+              <%= link_to task.title, task_path(task) %>
+              <% if task.scheduled_for.present? %>
+                (<%= l(task.scheduled_for, format: :short) %>)
+              <% end %>
+              <%= button_to "Dismiss", user_reminder_notification_path(notification), method: :patch, class: "navbar__reset", data: { reminder_dismiss: true, turbo_stream: true } %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+  </div>
+
+  <section class="dashboard-section">
+    <h2>Today</h2>
+    <% if @today_tasks.any? %>
+      <div class="task-cards">
+        <% @today_tasks.each do |task| %>
+          <div class="task-card-wrapper">
+            <%= link_to task_path(task), class: "task-card" do %>
+              <h3><%= task.title %></h3>
+              <p class="task-card__meta">
+                <span class="badge badge-status"><%= task.status %></span>
+                <span class="badge badge-priority"><%= task.priority %></span>
+                <% if task.scheduled_for.present? %>
+                  <span class="task-card__schedule">
+                    <%= l(task.scheduled_for, format: :short) %>
+                  </span>
+                <% end %>
+              </p>
+            <% end %>
+            <% if task.status != "done" %>
+              <%= button_to "✓", complete_task_path(task), method: :patch, class: "task-card__complete-btn", title: "Mark as done", data: { turbo: false } %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No tasks scheduled for today yet.</p>
+    <% end %>
+  </section>
+
+  <section class="dashboard-section">
+    <h2>Upcoming</h2>
+    <% if @upcoming_tasks.any? %>
+      <div class="task-cards">
+        <% @upcoming_tasks.each do |task| %>
+          <%= link_to task_path(task), class: "task-card" do %>
+            <h3><%= task.title %></h3>
+            <p class="task-card__meta">
+              <span class="badge badge-status"><%= task.status %></span>
+              <span class="badge badge-priority"><%= task.priority %></span>
+              <% if task.scheduled_for.present? %>
+                <span class="task-card__schedule">
+                  <%= l(task.scheduled_for, format: :short) %>
+                </span>
+              <% end %>
+            </p>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No upcoming tasks yet.</p>
+    <% end %>
+  </section>
+
+  <section class="dashboard-section">
+    <h2>Completed</h2>
+    <% if @completed_tasks.any? %>
+      <div class="task-cards">
+        <% @completed_tasks.each do |task| %>
+          <%= link_to task_path(task), class: "task-card" do %>
+            <h3><%= task.title %></h3>
+            <p class="task-card__meta">
+              <span class="badge badge-status">done</span>
+              <span class="badge badge-priority"><%= task.priority %></span>
+              <% if task.completed_at.present? %>
+                <span class="task-card__schedule">
+                  Completed at: <%= l(task.completed_at, format: :short) %>
+                </span>
+              <% end %>
+            </p>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No completed tasks yet.</p>
+    <% end %>
+  </section>
+</section>

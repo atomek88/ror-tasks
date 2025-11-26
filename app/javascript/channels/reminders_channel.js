@@ -27,8 +27,51 @@ consumer.subscriptions.create("RemindersChannel", {
     // Show in-app notification banner
     this.showInAppBanner(task)
     
+    // Update reminder count badge
+    this.incrementReminderCount()
+    
+    // Play audio alert
+    this.playAudioAlert()
+    
     // Dispatch custom event for dashboard to listen to
     window.dispatchEvent(new CustomEvent('reminder:due', { detail: data }))
+  },
+
+  incrementReminderCount() {
+    const badge = document.getElementById('reminder-count')
+    if (badge) {
+      const currentCount = parseInt(badge.dataset.count || '0')
+      const newCount = currentCount + 1
+      badge.dataset.count = newCount
+      badge.textContent = newCount
+      
+      // Add pulse animation
+      badge.classList.add('pulse')
+      setTimeout(() => badge.classList.remove('pulse'), 500)
+    }
+  },
+
+  decrementReminderCount() {
+    const badge = document.getElementById('reminder-count')
+    if (badge) {
+      const currentCount = parseInt(badge.dataset.count || '0')
+      const newCount = Math.max(0, currentCount - 1)
+      badge.dataset.count = newCount
+      badge.textContent = newCount
+    }
+  },
+
+  playAudioAlert() {
+    // Try to play notification sound
+    try {
+      const audio = new Audio('/sounds/notification.mp3')
+      audio.volume = 0.5
+      audio.play().catch(error => {
+        console.log('[RemindersChannel] Could not play audio:', error.message)
+      })
+    } catch (error) {
+      console.log('[RemindersChannel] Audio not supported')
+    }
   },
 
   showBrowserNotification(task) {

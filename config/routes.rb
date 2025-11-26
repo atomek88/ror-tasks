@@ -11,7 +11,12 @@ Rails.application.routes.draw do
 
   # Anonymous task dashboard
   resource :dashboard, only: :show, controller: "dashboards"
-  resources :tasks
+  resources :tasks do
+    member do
+      patch :complete
+      patch :undo_complete
+    end
+  end
   resource :profile, only: %i[show update], controller: "profiles"
 
   # Authentication

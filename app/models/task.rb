@@ -12,4 +12,5 @@ class Task < ApplicationRecord
   scope :scheduled_for_today, -> { where(scheduled_for: Time.zone.today.all_day) }
   scope :upcoming, -> { where("scheduled_for > ?", Time.zone.now) }
   scope :completed, -> { where(status: "done") }
+  scope :recently_completed, -> { where(status: "done").where("completed_at >= ?", 7.days.ago).order(completed_at: :desc) }
 end

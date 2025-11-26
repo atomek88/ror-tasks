@@ -11,6 +11,9 @@
         <li>
           <strong><%= link_to task.title, task_path(task) %></strong>
           (<%= task.status %>, <%= task.priority %>)
+          <% if task.status != "done" %>
+            <%= button_to "✓ Done", complete_task_path(task), method: :patch, class: "btn-sm btn-success" %>
+          <% end %>
           <%= link_to "Edit", edit_task_path(task) %>
           <%= link_to "Delete", task_path(task), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
         </li>
