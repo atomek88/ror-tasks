@@ -138,13 +138,20 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 8px 12px;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
   cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.navbar__reminders:hover {
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .reminders-icon {
-  font-size: 20px;
+  font-size: 1.25rem;
+  line-height: 1;
 }
 
 .reminder-badge {

@@ -1,0 +1,67 @@
+<section class="task-show">
+  <h1><%= @task.title %></h1>
+
+  <p>
+    <strong>Status:</strong>
+    <span><%= @task.status %></span>
+  </p>
+
+  <p>
+    <strong>Priority:</strong>
+    <span><%= @task.priority %></span>
+  </p>
+
+  <% if @task.scheduled_for.present? %>
+    <p>
+      <strong>Scheduled for:</strong>
+      <span><%= l(@task.scheduled_for, format: :long) %></span>
+    </p>
+    
+    <% if @task.status != "done" %>
+      <div class="countdown-wrapper">
+        <div 
+          data-controller="countdown" 
+          data-countdown-scheduled-for-value="<%= @task.scheduled_for.iso8601 %>"
+          class="countdown countdown-large">
+          <!-- Countdown will be inserted here by Stimulus -->
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+
+  <% if @task.description.present? %>
+    <p>
+      <strong>Description:</strong>
+      <br>
+      <%= simple_format(@task.description) %>
+    </p>
+  <% end %>
+
+  <% if @task.completed_at.present? %>
+    <p>
+      <strong>Completed at:</strong>
+      <span><%= l(@task.completed_at, format: :long) %></span>
+    </p>
+  <% end %>
+
+  <div class="task-actions">
+    <% if @task.status != "done" %>
+      <%= button_to "✓ Mark as Done", complete_task_path(@task), method: :patch, class: "btn btn-success" %>
+    <% else %>
+      <%= button_to "↺ Undo Complete", undo_complete_task_path(@task), method: :patch, class: "btn btn-secondary" %>
+    <% end %>
+    <%= link_to "Edit", edit_task_path(@task), class: "btn" %> |
+    <%= link_to "Back to tasks", tasks_path, class: "btn" %>
+  </div>
+</section>
+
+<% if flash[:celebration] %>
+  <div id="celebration-animation" class="celebration">
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="success-message">🎉 Great job! 🎉</div>
+  </div>
+<% end %>

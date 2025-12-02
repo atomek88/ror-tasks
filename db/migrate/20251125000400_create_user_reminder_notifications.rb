@@ -9,6 +9,6 @@ class CreateUserReminderNotifications < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :user_reminder_notifications, [:user_id, :task_id, :triggered_at], name: "index_user_reminders_on_user_task_triggered"
+    add_index :user_reminder_notifications, [ :user_id, :task_id, :triggered_at ], name: "index_user_reminders_on_user_task_triggered"
   end
 end

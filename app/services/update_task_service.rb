@@ -7,7 +7,13 @@ class UpdateTaskService
   end
 
   def call
+    # Track if scheduled_for changed
+    scheduled_for_changed = @params.key?(:scheduled_for) && @task.scheduled_for != @params[:scheduled_for]
+
     if @task.update(@params)
+      # Reschedule reminder job if scheduled_for changed
+      @task.reschedule_reminder_job if scheduled_for_changed
+
       broadcast(:task_updated, task_id: @task.id, user_id: @task.user_id)
       true
     else

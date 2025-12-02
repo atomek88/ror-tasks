@@ -1,0 +1,133 @@
+/* Countdown Timer Styles */
+
+.countdown {
+  font-weight: 600;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+/* Size variants */
+.countdown-large {
+  font-size: 1.5rem;
+  padding: 1rem;
+  margin: 0.5rem 0;
+  border-radius: 8px;
+  background-color: #f3f4f6;
+}
+
+.countdown-compact {
+  font-size: 0.875rem;
+  padding: 0.5rem 0.75rem;
+  margin-top: 0.5rem;
+  border-radius: 6px;
+  background-color: #f9fafb;
+}
+
+.countdown-inline {
+  font-size: 0.875rem;
+  padding: 0.25rem 0.5rem;
+  margin-left: 0.5rem;
+  border-radius: 4px;
+}
+
+/* State-based styles */
+
+/* Normal state - neutral gray/blue */
+.countdown-normal {
+  color: #374151;
+  background-color: #e5e7eb;
+}
+
+.countdown-large.countdown-normal {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+/* Urgent state - less than 1 hour, orange/yellow */
+.countdown-urgent {
+  color: #92400e;
+  background-color: #fef3c7;
+  animation: pulse-gentle 2s infinite;
+}
+
+.countdown-large.countdown-urgent {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+/* Overdue state - red with stronger pulsing */
+.countdown-overdue {
+  color: #991b1b;
+  background-color: #fee2e2;
+  animation: pulse-strong 1.5s infinite;
+}
+
+.countdown-large.countdown-overdue {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* Due now state - green with success pulsing */
+.countdown-due-now {
+  color: #065f46;
+  background-color: #d1fae5;
+  animation: pulse-success 1s infinite;
+}
+
+.countdown-large.countdown-due-now {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+/* Animations */
+@keyframes pulse-gentle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes pulse-strong {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes pulse-success {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .countdown {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .countdown-urgent,
+  .countdown-overdue,
+  .countdown-due-now {
+    animation: none !important;
+  }
+}
+
+/* Wrapper styling */
+.countdown-wrapper {
+  margin: 1rem 0;
+}

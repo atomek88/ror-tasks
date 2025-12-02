@@ -1,4 +1,4 @@
-import consumer from "./consumer"
+import consumer from "channels/consumer"
 
 // Subscribe to the RemindersChannel for real-time reminder notifications
 consumer.subscriptions.create("RemindersChannel", {
