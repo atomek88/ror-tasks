@@ -1,5 +1,5 @@
 // Handle reminder dismissal and decrement count
-import consumer from "./channels/consumer"
+import consumer from "channels/consumer"
 
 document.addEventListener('turbo:load', () => {
   // Listen for reminder dismissal

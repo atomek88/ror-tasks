@@ -1,0 +1,35 @@
+<section class="tasks-index">
+  <h1>Your Tasks</h1>
+
+  <p>
+    <%= link_to "New Task", new_task_path, class: "button" %>
+  </p>
+
+  <% if @tasks.any? %>
+    <ul class="task-list">
+      <% @tasks.each do |task| %>
+        <li>
+          <strong><%= link_to task.title, task_path(task) %></strong>
+          (<%= task.status %>, <%= task.priority %>)
+          
+          <% if task.status != "done" && task.scheduled_for.present? %>
+            <span 
+              data-controller="countdown" 
+              data-countdown-scheduled-for-value="<%= task.scheduled_for.iso8601 %>"
+              class="countdown countdown-inline">
+              <!-- Countdown inserted by Stimulus -->
+            </span>
+          <% end %>
+          
+          <% if task.status != "done" %>
+            <%= button_to "✓ Done", complete_task_path(task), method: :patch, class: "btn-sm btn-success" %>
+          <% end %>
+          <%= link_to "Edit", edit_task_path(task) %>
+          <%= link_to "Delete", task_path(task), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>This tasks page is under construction. Tasks will appear here as the app evolves.</p>
+  <% end %>
+</section>

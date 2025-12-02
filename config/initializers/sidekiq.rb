@@ -7,7 +7,7 @@ Sidekiq.configure_server do |config|
 
   # Lifecycle hooks
   config.on(:startup) do
-    Rails.logger.info "[Sidekiq] Server started with #{Sidekiq.options[:concurrency]} workers"
+    Rails.logger.info "[Sidekiq] Server started"
 
     # Load sidekiq-cron schedule
     schedule_file = Rails.root.join("config/sidekiq_cron.yml")

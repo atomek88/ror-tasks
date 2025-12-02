@@ -1,0 +1,664 @@
+/*
+ * Application CSS Manifest
+ * 
+ * Component-based CSS Architecture:
+ * - components/buttons.css - Button variants and states
+ * - components/badges.css - Status and priority badges
+ * - components/cards.css - Task card components
+ * - components/forms.css - Form field styling
+ * - layout/navbar.css - Navigation bar layout
+ * - countdown.css - Countdown timer component
+ * - reminders.css - Reminder notifications
+ * - celebration.css - Celebration animations
+ * - tasks.css - Task-specific styles
+ *
+ * With Propshaft, all CSS files in app/assets/stylesheets are automatically loaded.
+ * This file contains base styles, typography, and layout utilities.
+ */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: #f5f5f7;
+  color: #1f2937;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+/* Typography hierarchy */
+h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #111827;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: #374151;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: #374151;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+strong {
+  font-weight: 600;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+.navbar__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar__link {
+  color: #d1d5db;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.navbar__link:hover {
+  color: #f9fafb;
+}
+
+.navbar__user {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.navbar__user-name {
+  color: #e5e7eb;
+}
+
+.navbar__reset {
+  border: 1px solid #4b5563;
+  background: transparent;
+  color: #e5e7eb;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.navbar__reset:hover {
+  background-color: #374151;
+}
+
+.flash-messages {
+  margin-bottom: 1rem;
+}
+
+.flash {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.375rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.flash-notice {
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+.flash-alert {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.reminder-alerts ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.reminder-alerts li {
+  margin-bottom: 0.15rem;
+}
+
+.dashboard-section {
+  margin-bottom: 3rem;
+}
+
+.dashboard-section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #111827;
+}
+
+.task-cards {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.task-card {
+  min-width: 260px;
+  flex: 0 0 auto;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 1.25rem 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.task-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.task-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.task-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  align-items: center;
+}
+
+.task-card__description {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Status badge variants */
+.badge-status-pending {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-status-in_progress {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge-status-done {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+/* Priority badge variants */
+.badge-priority-low {
+  background-color: #f3f4f6;
+  color: #6b7280;
+}
+
+.badge-priority-medium {
+  background-color: #fed7aa;
+  color: #9a3412;
+}
+
+.badge-priority-high {
+  background-color: #fecaca;
+  color: #991b1b;
+}
+
+.task-card__schedule {
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+/* Countdown timer within cards */
+.task-card .countdown-compact {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+}
+
+/* Page header for action buttons */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.tasks-index .task-list {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 1.5rem;
+}
+
+.tasks-index .task-list li {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: #ffffff;
+  transition: background-color 0.2s ease;
+}
+
+.tasks-index .task-list li:hover {
+  background-color: #f9fafb;
+}
+
+.tasks-index .task-list li:first-child {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.tasks-index .task-list li:last-child {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+/* Task list structure */
+.task-list__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.task-list__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.task-list__actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Button color variants */
+.btn-success {
+  background-color: #10b981;
+  color: #ffffff;
+}
+
+.btn-success:hover {
+  background-color: #059669;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+  text-decoration: none;
+}
+
+.btn-success:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3);
+}
+
+.btn-success:active {
+  background-color: #047857;
+}
+
+.btn-secondary {
+  background-color: #6b7280;
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: #4b5563;
+  box-shadow: 0 2px 4px rgba(107, 114, 128, 0.3);
+  text-decoration: none;
+}
+
+.btn-secondary:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.3);
+}
+
+.btn-secondary:active {
+  background-color: #374151;
+}
+
+.btn-danger {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background-color: #dc2626;
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+  text-decoration: none;
+}
+
+.btn-danger:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:active {
+  background-color: #b91c1c;
+}
+
+/* Outline button variants */
+.btn-outline-primary {
+  background-color: transparent;
+  color: #2563eb;
+  border: 2px solid #2563eb;
+}
+
+.btn-outline-primary:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+/* Task index countdown inline styling */
+.tasks-index .countdown-inline {
+  margin-left: 0;
+  vertical-align: baseline;
+}
+
+.task-show,
+.tasks-new,
+.tasks-edit,
+.profile,
+.session-login {
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.profile h1,
+.task-show h1 {
+  font-size: 1.875rem;
+  margin-bottom: 0.5rem;
+  color: #111827;
+}
+
+.profile h2,
+.task-show h2 {
+  font-size: 1.25rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+}
+
+.profile p {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+.profile dl {
+  margin-bottom: 1.5rem;
+}
+
+.profile dt {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.25rem;
+}
+
+.profile dd {
+  color: #6b7280;
+  margin-left: 0;
+  margin-bottom: 1rem;
+}
+
+.field {
+  margin-bottom: 1.5rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"],
+.field input[type="datetime-local"],
+.field textarea,
+.field select {
+  width: 100%;
+  max-width: 500px;
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  border: 1px solid #d1d5db;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input[type="text"]:hover,
+.field input[type="email"]:hover,
+.field input[type="password"]:hover,
+.field input[type="datetime-local"]:hover,
+.field textarea:hover,
+.field select:hover {
+  border-color: #9ca3af;
+}
+
+.field input[type="text"]:focus,
+.field input[type="email"]:focus,
+.field input[type="password"]:focus,
+.field input[type="datetime-local"]:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.field small {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.actions {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Base button styles */
+.btn,
+.button,
+.actions input[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.375rem;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+  text-decoration: none;
+  line-height: 1.5;
+}
+
+/* Primary button (default) */
+.btn-primary,
+.button,
+.actions input[type="submit"] {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.button:hover,
+.actions input[type="submit"]:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-decoration: none;
+}
+
+.btn-primary:focus,
+.button:focus,
+.actions input[type="submit"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary:active,
+.button:active,
+.actions input[type="submit"]:active {
+  transform: translateY(0);
+  background-color: #1e40af;
+}
+
+/* Button size variants */
+.btn-lg {
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  min-width: 160px;
+}
+
+.btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  min-width: auto;
+}
+
+/* Loading state */
+.btn-loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.btn-loading::after {
+  content: "";
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  top: 50%;
+  left: 50%;
+  margin-left: -0.5rem;
+  margin-top: -0.5rem;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spinner 0.6s linear infinite;
+}
+
+/* Disabled state */
+.btn:disabled,
+.button:disabled,
+.actions input[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+@keyframes spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.errors {
+  border-radius: 0.375rem;
+  padding: 0.75rem 0.9rem;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  margin-bottom: 1rem;
+}
+
+.errors h2 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+}

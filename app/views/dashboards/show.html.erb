@@ -33,14 +33,23 @@
             <%= link_to task_path(task), class: "task-card" do %>
               <h3><%= task.title %></h3>
               <p class="task-card__meta">
-                <span class="badge badge-status"><%= task.status %></span>
-                <span class="badge badge-priority"><%= task.priority %></span>
+                <span class="badge badge-status badge-status-<%= task.status %>"><%= task.status.humanize %></span>
+                <span class="badge badge-priority badge-priority-<%= task.priority %>"><%= task.priority.humanize %></span>
                 <% if task.scheduled_for.present? %>
                   <span class="task-card__schedule">
                     <%= l(task.scheduled_for, format: :short) %>
                   </span>
                 <% end %>
               </p>
+              
+              <% if task.status != "done" && task.scheduled_for.present? %>
+                <div 
+                  data-controller="countdown" 
+                  data-countdown-scheduled-for-value="<%= task.scheduled_for.iso8601 %>"
+                  class="countdown countdown-compact">
+                  <!-- Countdown inserted by Stimulus -->
+                </div>
+              <% end %>
             <% end %>
             <% if task.status != "done" %>
               <%= button_to "✓", complete_task_path(task), method: :patch, class: "task-card__complete-btn", title: "Mark as done", data: { turbo: false } %>
@@ -62,14 +71,23 @@
             <%= link_to task_path(task), class: "task-card" do %>
               <h3><%= task.title %></h3>
               <p class="task-card__meta">
-                <span class="badge badge-status"><%= task.status %></span>
-                <span class="badge badge-priority"><%= task.priority %></span>
+                <span class="badge badge-status badge-status-<%= task.status %>"><%= task.status.humanize %></span>
+                <span class="badge badge-priority badge-priority-<%= task.priority %>"><%= task.priority.humanize %></span>
                 <% if task.scheduled_for.present? %>
                   <span class="task-card__schedule">
                     <%= l(task.scheduled_for, format: :short) %>
                   </span>
                 <% end %>
               </p>
+              
+              <% if task.status != "done" && task.scheduled_for.present? %>
+                <div 
+                  data-controller="countdown" 
+                  data-countdown-scheduled-for-value="<%= task.scheduled_for.iso8601 %>"
+                  class="countdown countdown-compact">
+                  <!-- Countdown inserted by Stimulus -->
+                </div>
+              <% end %>
             <% end %>
             <% if task.status != "done" %>
               <%= button_to "✓", complete_task_path(task), method: :patch, class: "task-card__complete-btn", title: "Mark as done", data: { turbo: false } %>

@@ -1,0 +1,43 @@
+/* Badge Component Styles */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Status badge variants */
+.badge-status-pending {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-status-in_progress {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge-status-done {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+/* Priority badge variants */
+.badge-priority-low {
+  background-color: #f3f4f6;
+  color: #6b7280;
+}
+
+.badge-priority-medium {
+  background-color: #fed7aa;
+  color: #9a3412;
+}
+
+.badge-priority-high {
+  background-color: #fecaca;
+  color: #991b1b;
+}

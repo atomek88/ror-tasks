@@ -16,6 +16,17 @@
       <strong>Scheduled for:</strong>
       <span><%= l(@task.scheduled_for, format: :long) %></span>
     </p>
+    
+    <% if @task.status != "done" %>
+      <div class="countdown-wrapper">
+        <div 
+          data-controller="countdown" 
+          data-countdown-scheduled-for-value="<%= @task.scheduled_for.iso8601 %>"
+          class="countdown countdown-large">
+          <!-- Countdown will be inserted here by Stimulus -->
+        </div>
+      </div>
+    <% end %>
   <% end %>
 
   <% if @task.description.present? %>

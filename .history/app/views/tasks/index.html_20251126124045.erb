@@ -1,0 +1,45 @@
+<section class="tasks-index">
+  <h1>Your Tasks</h1>
+
+  <div class="page-header">
+    <%= link_to new_task_path, class: "btn btn-primary btn-lg" do %>
+      <span>➕</span>
+      <span>New Task</span>
+    <% end %>
+  </div>
+
+  <% if @tasks.any? %>
+    <ul class="task-list">
+      <% @tasks.each do |task| %>
+        <li>
+          <div class="task-list__content">
+            <strong><%= link_to task.title, task_path(task) %></strong>
+            <div class="task-list__meta">
+              <span class="badge badge-status badge-status-<%= task.status %>"><%= task.status.humanize %></span>
+              <span class="badge badge-priority badge-priority-<%= task.priority %>"><%= task.priority.humanize %></span>
+              
+              <% if task.status != "done" && task.scheduled_for.present? %>
+                <span 
+                  data-controller="countdown" 
+                  data-countdown-scheduled-for-value="<%= task.scheduled_for.iso8601 %>"
+                  class="countdown countdown-inline">
+                  <!-- Countdown inserted by Stimulus -->
+                </span>
+              <% end %>
+            </div>
+          </div>
+          
+          <div class="task-list__actions">
+            <% if task.status != "done" %>
+              <%= button_to "✓ Done", complete_task_path(task), method: :patch, class: "btn-sm btn-success" %>
+            <% end %>
+            <%= link_to "Edit", edit_task_path(task), class: "btn-sm btn-secondary" %>
+            <%= link_to "Delete", task_path(task), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn-sm btn-danger" %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>This tasks page is under construction. Tasks will appear here as the app evolves.</p>
+  <% end %>
+</section>
